@@ -1,3 +1,18 @@
+1.0.11
+December 4, 2026
+
+• Telepresence and local camera sharing use file-backed frame buffers when the SDK cannot allocate shared memory.
+
+1.0.10
+December 4, 2026
+
+• Telepresence now takes USB 2 Lite camera frames from the Ubuntu OpenCV helper used by local apps.
+
+1.0.9
+December 4, 2026
+
+• The Telepresence daemon uses the Lite camera’s 1080p raw mode on USB 2 connections. The camera captures five frames per second.
+
 1.0.8
 December 2, 2026
 
