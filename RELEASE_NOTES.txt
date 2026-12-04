@@ -1,0 +1,52 @@
+1.0.8
+December 2, 2026
+
+• Closing the Reachy app or losing its process triggers the same sleep and motor shutdown as Turn off. A separate process checks the daemon for confirmation.
+
+1.0.7
+December 2, 2026
+
+• Live camera beside X-ray shows Reachy’s USB camera in the main viewer. Both previews share one camera connection.
+
+1.0.6
+December 2, 2026
+
+• The main header and Settings show your Hugging Face sign-in status. Browser approval immediately confirms the account, even if Telepresence is offline.
+• Controls checks existing sign-ins on startup and retries interrupted confirmation requests until the session expires.
+
+1.0.5
+December 2, 2026
+
+• Settings can link the robot daemon to Hugging Face through browser sign-in, show the linked account, and sign out.
+• Settings shows WebRTC availability and account-level robot discovery. Streaming can be selected for the next daemon process once the required SDK plugins are available.
+
+1.0.4
+December 2, 2026
+
+• The Apps install log keeps one Copy button. Other messages remain selectable for copying with Ctrl+C.
+
+1.0.3
+December 2, 2026
+
+• Select message text or use Copy to copy the full message from Apps, Moves, robot commands, Camera & audio, or Settings.
+• Failed app jobs display the complete installer log supplied by the motor service.
+• The prepared Jetson app environment reuses its native PyGObject and Cairo bindings during catalog installations.
+
+1.0.2
+December 2, 2026
+
+• The main window shows the Controls app version. Select Release notes beside it to see what changed, even when Reachy is disconnected.
+• The Ubuntu package and installer now use the version at the top of these notes.
+
+1.0.1
+December 2, 2026
+
+• Apps opens to Official, with Community and Installed visible alongside it. You can browse public catalogs before connecting to Reachy.
+• The app remembers the last catalog it downloaded. If the catalog is unreachable on the first visit, a starter selection is available.
+
+1.0.0
+December 2, 2026
+
+• First ARM64 Ubuntu package for the Jetson setup, with the Reachy launcher icon.
+• Turn on connects and wakes Reachy. Turn off puts Reachy to sleep and stops the motor service.
+• The desktop window brings the live pose, camera, audio, movement controls and apps together.

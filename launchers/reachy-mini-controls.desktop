@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Reachy Mini Controls
+Exec=/usr/bin/python3 "/home/haruitk/Documents/Codex/2026-12-02/inst/outputs/ReachyMini/controls.py"
+Icon=/home/haruitk/Documents/Codex/2026-12-02/inst/outputs/ReachyMini/assets/reachy-mini-controls.png
+StartupWMClass=ReachyMiniControls
+Terminal=false
+Categories=Science;

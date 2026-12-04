@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Reachy Mini Lite - Motors
+Comment=Start the Lite USB motor service (camera/audio disabled)
+Exec=/home/haruitk/Documents/Codex/2026-12-02/inst/outputs/ReachyMini/start-lite.sh
+Path=/home/haruitk/Documents/Codex/2026-12-02/inst/outputs/ReachyMini
+Icon=applications-science
+Terminal=true
+Categories=Science;Robotics;

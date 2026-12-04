@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+: "${REACHY_MINI_HOME:=$HOME/Documents/Codex/2026-12-02/inst/outputs/ReachyMini}"
+export REACHY_MINI_HOME
+if [ ! -x "$REACHY_MINI_HOME/env/bin/python" ]; then
+    exec zenity --error --title='Reachy Mini Controls' --text='The configured Reachy Mini SDK folder is missing. Set REACHY_MINI_HOME to your prepared ReachyMini folder.'
+fi
+exec /usr/bin/python3 /usr/share/reachy-mini-controls/controls.py

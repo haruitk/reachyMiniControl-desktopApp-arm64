@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Reachy Mini USB Setup
+Comment=One-time USB permissions setup; administrator password required
+Exec=/home/haruitk/Documents/Codex/2026-12-02/inst/outputs/ReachyMini/setup-usb.sh
+Path=/home/haruitk/Documents/Codex/2026-12-02/inst/outputs/ReachyMini
+Icon=preferences-system
+Terminal=true
+Categories=Science;Robotics;

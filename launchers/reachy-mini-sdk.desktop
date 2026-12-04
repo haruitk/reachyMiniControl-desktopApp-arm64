@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Reachy Mini SDK
+Comment=Open the isolated Python SDK terminal
+Exec=/home/haruitk/Documents/Codex/2026-12-02/inst/outputs/ReachyMini/open-sdk.sh
+Path=/home/haruitk/Documents/Codex/2026-12-02/inst/outputs/ReachyMini
+Icon=applications-development
+Terminal=true
+Categories=Science;Robotics;

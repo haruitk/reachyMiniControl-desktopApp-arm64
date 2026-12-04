@@ -1,0 +1,15 @@
+/env/
+/python/
+/apps/
+/apps_venv/
+/runtime/
+/.app_metadata/
+/tools/uv
+/tools/uvx
+/tools/micromamba
+__pycache__/
+*.pyc
+*.so
+*.deb
+.env
+.env.*

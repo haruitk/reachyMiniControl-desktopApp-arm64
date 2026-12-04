@@ -1,0 +1,16 @@
+#!/usr/bin/python3
+"""Pin the installed Reachy launcher in the current user's GNOME session."""
+from gi.repository import Gio
+
+desktop_id = 'reachy-mini-controls.desktop'
+if not Gio.DesktopAppInfo.new(desktop_id):
+    raise SystemExit('Ubuntu could not find the installed Reachy Mini Controls launcher.')
+settings = Gio.Settings.new('org.gnome.shell')
+favorites = settings.get_strv('favorite-apps')
+if desktop_id not in favorites:
+    if not settings.set_strv('favorite-apps', [*favorites, desktop_id]):
+        raise SystemExit('Ubuntu did not allow the favorites list to change.')
+    Gio.Settings.sync()
+if desktop_id not in settings.get_strv('favorite-apps'):
+    raise SystemExit('Pinning failed. Run this from your Ubuntu desktop terminal.')
+print('Reachy Mini Controls is in Favorites.')
