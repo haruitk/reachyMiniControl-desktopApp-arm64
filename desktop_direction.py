@@ -22,8 +22,8 @@ def add_direction(panel):
     canvas = tk.Canvas(control, width=220, height=99, highlightthickness=0)
     canvas.create_arc(45,14,175,138,start=0,extent=180,style='arc',outline='#78858a')
     for x,y,text in ((37,86,'Left'),(110,8,'Front'),(182,86,'Right')):
-        canvas.create_text(x,y,text=text)
-    pointer = canvas.create_line(110,76,110,20,arrow='last',width=3,fill='#27627a',state='hidden')
+        canvas.create_text(x,y,text=text,tags='ink',fill=ttk.Style(panel).lookup('Muted.TLabel','foreground'))
+    pointer = canvas.create_line(110,76,110,20,arrow='last',width=3,tags='accent',fill=ttk.Style(panel).lookup('Online.TLabel','foreground'),state='hidden')
     events = queue.Queue()
     proc = None
     def stop():

@@ -1,3 +1,20 @@
+1.0.14
+December 4, 2026
+
+• Home shows the daemon state separately from motor mode and Telepresence.
+
+1.0.13
+December 4, 2026
+
+• The window and header now read Reachy Mini Lite. Switch between Dark and Light in the header. The app remembers your choice.
+
+1.0.12
+December 4, 2026
+
+• The dark Home view opens with a 3D model, a Live camera selector, and X-ray controls.
+• USB, motors, and Telepresence have separate status rows. Home offers Connect when the daemon is stopped and Open Telepresence when the robot is visible.
+• Sleep and Turn off are available from every page.
+
 1.0.11
 December 4, 2026
 

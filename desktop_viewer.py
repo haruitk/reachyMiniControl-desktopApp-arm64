@@ -11,7 +11,7 @@ from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 
 import numpy as np
-from PIL import Image, ImageTk
+from PIL import Image, ImageColor, ImageTk
 from scipy.spatial.transform import Rotation
 
 from desktop_paths import SDK_ROOT as ROOT
@@ -82,7 +82,7 @@ class Model:
         mat[:3,:3] = mat[:3,:3] @ Rotation.from_rotvec(axis*angle).as_matrix()
         return mat
 
-    def render(self, state, azimuth=0.3, elevation=0.18, xray=False):
+    def render(self, state, azimuth=0.3, elevation=0.18, xray=False, background=(28,33,35)):
         head = np.array(state['head_pose']['m']).reshape(4,4).copy()
         head[2,3] += HEAD_HEIGHT
         head = head @ np.linalg.inv(origin(self.joints['head_frame'].find('origin')))
@@ -104,7 +104,7 @@ class Model:
         camera[:3,:3] = [[math.sin(a),-math.cos(a),0],[-math.sin(e)*math.cos(a),-math.sin(e)*math.sin(a),math.cos(e)],
                           [math.cos(e)*math.cos(a),math.cos(e)*math.sin(a),math.sin(e)]]
         camera[:3,3] = -camera[:3,2]*.208
-        rgb = np.full((332,440,3), (234,238,239), dtype=np.uint8)
+        rgb = np.full((332,440,3), background, dtype=np.uint8)
         depth = np.full(rgb.shape[:2], -np.inf, dtype='f')
         if xray:
             shell_rgb = rgb.copy()
@@ -125,14 +125,21 @@ class Model:
 def add_viewer(parent, set_viewer_camera):
     panel = ttk.Frame(parent)
     panel.pack(fill='x')
-    canvas = ttk.Label(panel, anchor='center', background='#eaeeef')
-    canvas.pack(fill='x')
+    stage = ttk.Frame(panel, height=350)
+    stage.pack(fill='x')
+    canvas = ttk.Label(stage, anchor='center', style='Stage.TLabel')
+    canvas.place(relwidth=1, relheight=1)
+    def fit_stage(event):
+        stage.configure(height=min(420, max(190, round(event.width*.68))))
+    stage.bind('<Configure>', fit_stage)
     toolbar = ttk.Frame(panel)
     toolbar.pack(fill='x', pady=(6, 0))
     label = ttk.Label(toolbar, text='3D model', style='Muted.TLabel')
-    label.pack(side='left')
+    label.pack(anchor='w', pady=(0,6))
+    selectors = ttk.Frame(toolbar)
+    selectors.pack(fill='x')
     xray = BooleanVar(value=False)
-    xray_button = ttk.Checkbutton(toolbar, text='X-ray', variable=xray)
+    xray_button = ttk.Checkbutton(selectors, text='X-ray', variable=xray)
     xray_button.pack(side='right')
     angle = ttk.Scale(panel, from_=-math.pi, to=math.pi, value=.3)
     ttk.Label(panel,text='Rotate view',style='Muted.TLabel').pack(anchor='w')
@@ -161,18 +168,27 @@ def add_viewer(parent, set_viewer_camera):
             camera_error = error
             label.configure(text=error, wraplength=180)
             return
-        image.thumbnail((304, 229))
-        canvas.image = ImageTk.PhotoImage(image)
+        width = max(1, stage.winfo_width())
+        height = max(1, stage.winfo_height())
+        factor = min(width / image.width, height / image.height)
+        size = (max(1, round(image.width*factor)), max(1, round(image.height*factor)))
+        canvas.image = ImageTk.PhotoImage(image.resize(size, Image.BILINEAR))
         canvas.configure(image=canvas.image)
         label.configure(text='Live camera')
 
-    ttk.Checkbutton(toolbar, text='Live camera', variable=camera_enabled,
-                    command=change_view).pack(side='right', padx=4)
+    for name, enabled in [('Model', False), ('Live camera', True)]:
+        ttk.Radiobutton(selectors, text=name, value=enabled, variable=camera_enabled,
+                        style='View.Toolbutton', command=change_view).pack(side='left', padx=(0,3))
+    def leave_view(event):
+        if event.widget == panel and camera_enabled.get():
+            camera_enabled.set(False)
+            change_view()
+    panel.bind('<Unmap>', leave_view)
     results = queue.Queue()
     model = None
     last = None
     neutral = {'head_pose': {'m': np.eye(4).tolist()}, 'antennas_position': [0, 0], 'body_yaw': 0}
-    def fetch(a, cutaway):
+    def fetch(a, cutaway, size, background):
         nonlocal model, last
         try:
             if model is None:
@@ -183,10 +199,10 @@ def add_viewer(parent, set_viewer_camera):
                 live = True
             except (OSError, ValueError):
                 state, live = neutral, False
-            key = (state, a, cutaway)
+            key = (state, a, cutaway, size, background)
             image = None
             if key != last:
-                image = model.render(state, a, xray=cutaway).resize((304, 229), Image.LANCZOS)
+                image = model.render(state, a, xray=cutaway, background=background).resize(size, Image.LANCZOS)
                 last = key
             results.put((image, 'Live pose' if live else '3D model · offline', live))
         except Exception as exc:
@@ -196,7 +212,10 @@ def add_viewer(parent, set_viewer_camera):
         if camera_enabled.get() or not panel.winfo_viewable():
             panel.after(300, tick)
             return
-        threading.Thread(target=fetch, args=(angle.get(), xray.get()), daemon=True).start()
+        factor = min(max(1, stage.winfo_width())/440, max(1, stage.winfo_height())/332)
+        size = (max(1, round(440*factor)), max(1, round(332*factor)))
+        color = ttk.Style(panel).lookup('Stage.TLabel', 'background')
+        threading.Thread(target=fetch, args=(angle.get(), xray.get(), size, ImageColor.getrgb(color)), daemon=True).start()
         def poll():
             nonlocal model_photo, model_status
             if results.empty():
